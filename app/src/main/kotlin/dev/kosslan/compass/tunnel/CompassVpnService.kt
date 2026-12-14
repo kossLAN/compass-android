@@ -2,6 +2,7 @@ package dev.kosslan.compass.tunnel
 
 import android.content.Context
 import android.content.Intent
+import android.content.pm.PackageManager
 import android.content.pm.ServiceInfo
 import android.net.VpnService
 import androidx.core.app.ServiceCompat
@@ -22,6 +23,7 @@ import kotlinx.coroutines.withTimeoutOrNull
 import kotlin.time.Duration.Companion.seconds
 
 private val ROUTE_TIMEOUT = 10.seconds
+private const val ANDROID_AUTO = "com.google.android.projection.gearhead"
 
 class CompassVpnService : VpnService() {
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
@@ -98,6 +100,7 @@ class CompassVpnService : VpnService() {
                     .setConfigureIntent(TunnelNotifications.openApp(this@CompassVpnService))
                     .setMtu(shape.mtu.toInt())
                     .setBlocking(false)
+                    .exclude(ANDROID_AUTO)
 
             shape.addresses.forEach { builder.addAddress(it.address, it.prefixLength.toInt()) }
             shape.routes.forEach { builder.addRoute(it.address, it.prefixLength.toInt()) }
@@ -138,3 +141,10 @@ class CompassVpnService : VpnService() {
             Intent(context, CompassVpnService::class.java).setAction(ACTION_DISCONNECT)
     }
 }
+
+private fun VpnService.Builder.exclude(app: String) =
+    try {
+        addDisallowedApplication(app)
+    } catch (_: PackageManager.NameNotFoundException) {
+        this
+    }
