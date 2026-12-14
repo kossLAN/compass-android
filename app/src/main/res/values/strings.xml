@@ -30,6 +30,8 @@
     <string name="lighthouse_relay">Relay</string>
     <string name="home_private_dns">Private DNS is set to %1$s, so Android skips the mesh resolver and mesh names do not resolve. Set Private DNS to Automatic to use them.</string>
     <string name="home_private_dns_settings">Network settings</string>
+    <string name="home_lockdown">Android blocks every connection outside your mesh while Block connections without VPN is on. Use an exit node to send them through the mesh, or turn it off.</string>
+    <string name="home_lockdown_settings">VPN settings</string>
     <string name="copy_address">Copy address</string>
     <string name="clip_address">Mesh address</string>
 
@@ -65,6 +67,9 @@
     <string name="settings_regenerate_key">Regenerate key</string>
     <string name="settings_regenerate_key_summary">Give this device a new key</string>
     <string name="settings_regenerate_key_warning">Lighthouses stop letting this device in until they list its new public key.</string>
+    <string name="settings_system">System</string>
+    <string name="settings_always_on">Always-on VPN</string>
+    <string name="settings_always_on_summary">Keep this device on your mesh from startup, in the system VPN settings</string>
     <string name="settings_about">About</string>
     <string name="settings_version">Version</string>
 

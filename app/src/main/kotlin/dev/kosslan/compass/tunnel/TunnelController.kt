@@ -56,7 +56,10 @@ class TunnelController(
     }
 
     /** Runs the client until cancelled, or until the last network is removed. */
-    suspend fun run(tun: TunProvider) {
+    suspend fun run(
+        tun: TunProvider,
+        lockdown: () -> Boolean,
+    ) {
         current.value = TunnelState.Starting
         var client: CompassClient? = null
 
@@ -70,8 +73,8 @@ class TunnelController(
 
             val underlying = network.underlying.first()
             client = CompassClient.start(settings.clientSettings(started), underlying, tun)
-            current.value = TunnelState.Running(null)
-            follow(client, started, underlying)
+            current.value = TunnelState.Running(status = null, lockdown = false)
+            follow(client, started, underlying, lockdown)
         } catch (error: CompassException) {
             current.value = TunnelState.Error(describe(error))
         } finally {
@@ -88,8 +91,9 @@ class TunnelController(
         client: CompassClient,
         started: CompassSettings,
         underlying: UnderlyingNetwork,
+        lockdown: () -> Boolean,
     ) = coroutineScope {
-        launch { pollStatus(client) }
+        launch { pollStatus(client, lockdown) }
 
         launch {
             network.underlying
@@ -114,13 +118,16 @@ class TunnelController(
     }
 
     /** Asks the client for its status only while someone is watching. */
-    private suspend fun pollStatus(client: CompassClient) {
+    private suspend fun pollStatus(
+        client: CompassClient,
+        lockdown: () -> Boolean,
+    ) {
         current.subscriptionCount
             .map { it > 0 }
             .distinctUntilChanged()
             .collectLatest { watched ->
                 while (watched) {
-                    current.value = TunnelState.Running(status(client))
+                    current.value = TunnelState.Running(status(client), lockdown())
                     delay(STATUS_INTERVAL)
                 }
             }

@@ -99,7 +99,10 @@ fun HomeScreen(onOpenSettings: () -> Unit) {
 
         AnimatedVisibility(
             visible =
-                state.lighthouses.isNotEmpty() || state.exitNode != null || state.privateDnsWarning,
+                state.lighthouses.isNotEmpty() ||
+                    state.exitNode != null ||
+                    state.privateDnsWarning ||
+                    state.lockdownWarning,
         ) {
             Details(state)
         }
@@ -229,8 +232,20 @@ private fun Details(state: HomeUiState) {
                 .verticalScroll(rememberScrollState())
                 .padding(bottom = 16.dp),
     ) {
+        if (state.lockdownWarning) {
+            WarningCard(
+                text = stringResource(R.string.home_lockdown),
+                action = stringResource(R.string.home_lockdown_settings),
+                settings = Settings.ACTION_VPN_SETTINGS,
+            )
+        }
+
         if (state.privateDnsWarning) {
-            PrivateDnsCard(state.privateDns.orEmpty())
+            WarningCard(
+                text = stringResource(R.string.home_private_dns, state.privateDns.orEmpty()),
+                action = stringResource(R.string.home_private_dns_settings),
+                settings = Settings.ACTION_WIRELESS_SETTINGS,
+            )
         }
 
         state.exitNode?.let { ExitNodeCard(it) }
@@ -259,23 +274,27 @@ private fun Details(state: HomeUiState) {
 }
 
 @Composable
-private fun PrivateDnsCard(server: String) {
+private fun WarningCard(
+    text: String,
+    action: String,
+    settings: String,
+) {
     val context = LocalContext.current
     val colors = MaterialTheme.colorScheme
 
     Card(colors = CardDefaults.cardColors(containerColor = colors.errorContainer)) {
         Column(modifier = Modifier.padding(start = 16.dp, top = 16.dp, end = 8.dp, bottom = 4.dp)) {
             Text(
-                text = stringResource(R.string.home_private_dns, server),
+                text = text,
                 style = MaterialTheme.typography.bodyMedium,
                 color = colors.onErrorContainer,
                 modifier = Modifier.padding(end = 8.dp),
             )
             TextButton(
-                onClick = { context.startActivity(Intent(Settings.ACTION_WIRELESS_SETTINGS)) },
+                onClick = { context.startActivity(Intent(settings)) },
                 modifier = Modifier.align(Alignment.End),
             ) {
-                Text(stringResource(R.string.home_private_dns_settings))
+                Text(action)
             }
         }
     }

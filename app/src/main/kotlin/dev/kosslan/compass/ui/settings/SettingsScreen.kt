@@ -1,5 +1,7 @@
 package dev.kosslan.compass.ui.settings
 
+import android.content.Intent
+import android.provider.Settings
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -30,6 +32,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalClipboard
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardType
@@ -52,6 +55,7 @@ private enum class Dialog { Hostname, ListenPort, RegenerateKey }
 
 @Composable
 fun SettingsScreen() {
+    val context = LocalContext.current
     val container = LocalAppContainer.current
     val model =
         viewModel {
@@ -125,6 +129,15 @@ fun SettingsScreen() {
                 title = stringResource(R.string.settings_regenerate_key),
                 summary = stringResource(R.string.settings_regenerate_key_summary),
                 onClick = { dialog = Dialog.RegenerateKey },
+            )
+        }
+
+        item { SectionTitle(R.string.settings_system) }
+        item {
+            Entry(
+                title = stringResource(R.string.settings_always_on),
+                summary = stringResource(R.string.settings_always_on_summary),
+                onClick = { context.startActivity(Intent(Settings.ACTION_VPN_SETTINGS)) },
             )
         }
 

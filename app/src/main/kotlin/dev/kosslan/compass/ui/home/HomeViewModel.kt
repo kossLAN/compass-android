@@ -44,9 +44,13 @@ data class HomeUiState(
     val peersOnline: Int = 0,
     val peersTotal: Int = 0,
     val privateDns: String? = null,
+    val lockdown: Boolean = false,
 ) {
     val privateDnsWarning: Boolean
         get() = privateDns != null && status.active
+
+    val lockdownWarning: Boolean
+        get() = lockdown && exitNode == null
 }
 
 class HomeViewModel(
@@ -60,7 +64,8 @@ class HomeViewModel(
             settings.settings,
             network.privateDnsServer,
         ) { tunnel, current, privateDns ->
-            val report = (tunnel as? TunnelState.Running)?.status
+            val running = tunnel as? TunnelState.Running
+            val report = running?.status
             HomeUiState(
                 status =
                     when (tunnel) {
@@ -93,6 +98,7 @@ class HomeViewModel(
                 peersOnline = report?.peers?.count { it.online } ?: 0,
                 peersTotal = report?.peers?.size ?: 0,
                 privateDns = privateDns,
+                lockdown = running?.lockdown == true,
             )
         }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), HomeUiState())
 

@@ -32,7 +32,7 @@ class CompassVpnService : VpnService() {
         flags: Int,
         startId: Int,
     ): Int {
-        if (intent?.action == ACTION_DISCONNECT) {
+        if (intent?.action == ACTION_DISCONNECT || prepare(this) != null) {
             val running = session
 
             if (running != null) {
@@ -55,7 +55,7 @@ class CompassVpnService : VpnService() {
             start()
         }
 
-        return START_NOT_STICKY
+        return START_STICKY
     }
 
     private fun start() {
@@ -64,7 +64,7 @@ class CompassVpnService : VpnService() {
         val job =
             scope.launch {
                 previous?.join()
-                tunnel.run(Tunnel())
+                tunnel.run(Tunnel(), lockdown = { isLockdownEnabled })
             }
 
         session = job

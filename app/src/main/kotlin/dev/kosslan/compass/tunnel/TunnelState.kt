@@ -9,6 +9,7 @@ sealed interface TunnelState {
 
     data class Running(
         val status: StatusReport?,
+        val lockdown: Boolean,
     ) : TunnelState
 
     data class Error(
