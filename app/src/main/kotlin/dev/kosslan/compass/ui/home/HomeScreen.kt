@@ -380,7 +380,7 @@ private fun LighthouseRow(lighthouse: LighthouseStatus) {
 }
 
 @Composable
-fun StatusDot(
+private fun StatusDot(
     color: Color,
     modifier: Modifier = Modifier,
 ) {

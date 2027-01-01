@@ -37,6 +37,7 @@ import dev.kosslan.compass.R
 import dev.kosslan.compass.ffi.PathKind
 import dev.kosslan.compass.ffi.PeerStatus
 import dev.kosslan.compass.ui.formatBytes
+import dev.kosslan.compass.ui.formatOs
 import dev.kosslan.compass.ui.handshakeAge
 import dev.kosslan.compass.ui.hostOf
 import dev.kosslan.compass.ui.plainText
@@ -69,7 +70,7 @@ fun PeerSheet(
 
             peer.os?.let {
                 Section(R.string.peer_device)
-                Detail(R.string.peer_os, it)
+                Detail(R.string.peer_os, formatOs(it))
             }
 
             if (peer.exitNode) {
@@ -87,7 +88,7 @@ private fun Header(peer: PeerStatus) {
         verticalAlignment = Alignment.CenterVertically,
         modifier = Modifier.padding(horizontal = 24.dp),
     ) {
-        PeerDot(peer.online)
+        PeerOsIcon(peer.os, peer.online, size = 28.dp)
         Spacer(Modifier.width(16.dp))
         Column {
             Text(

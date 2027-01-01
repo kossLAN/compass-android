@@ -36,9 +36,7 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import dev.kosslan.compass.R
 import dev.kosslan.compass.ffi.PathKind
 import dev.kosslan.compass.ui.LocalAppContainer
-import dev.kosslan.compass.ui.home.StatusDot
 import dev.kosslan.compass.ui.hostOf
-import dev.kosslan.compass.ui.theme.Online
 import dev.kosslan.compass.ui.theme.mono
 
 @Composable
@@ -120,7 +118,7 @@ private fun PeerCard(
             verticalAlignment = Alignment.CenterVertically,
             modifier = Modifier.padding(horizontal = 16.dp, vertical = 14.dp),
         ) {
-            PeerDot(peer.online)
+            PeerOsIcon(peer.os, peer.online)
             Spacer(Modifier.width(14.dp))
             Column(Modifier.weight(1f)) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
@@ -153,11 +151,6 @@ private fun PeerCard(
             PathBadge(peer.path, peer.online)
         }
     }
-}
-
-@Composable
-internal fun PeerDot(online: Boolean) {
-    StatusDot(if (online) Online else MaterialTheme.colorScheme.outline)
 }
 
 @Composable

@@ -46,6 +46,10 @@
     <string name="peer_connection">Connection</string>
     <string name="peer_device">Device</string>
     <string name="peer_os">Operating system</string>
+    <string name="peer_status_online">Online</string>
+    <string name="peer_status_offline">Offline</string>
+    <string name="peer_os_online">%1$s, online</string>
+    <string name="peer_os_offline">%1$s, offline</string>
     <string name="peer_copy">Copy %1$s</string>
     <string name="peer_use_exit">Use as exit node</string>
     <string name="path_direct">Direct</string>

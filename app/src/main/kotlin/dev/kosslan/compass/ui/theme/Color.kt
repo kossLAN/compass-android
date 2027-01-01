@@ -75,5 +75,3 @@ val DarkColors =
         surfaceContainerHigh = Color(0xFF252B2B),
         surfaceContainerHighest = Color(0xFF2F3636),
     )
-
-val Online = Color(0xFF34A853)

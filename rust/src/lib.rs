@@ -14,7 +14,7 @@ pub use settings::{
     ClientSettings, IpPrefix, LighthouseSettings, UnderlyingNetwork, is_lighthouse_endpoint,
 };
 pub use status::{
-    ExitNodeStatus, LighthouseState, LighthouseStatus, NodeStatus, PathKind, PeerStatus, Phase,
+    ExitNodeStatus, LighthouseState, LighthouseStatus, NodeStatus, Os, PathKind, PeerStatus, Phase,
     StatusReport,
 };
 pub use tun::{TunProvider, TunShape};

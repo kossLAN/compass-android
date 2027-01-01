@@ -5,8 +5,11 @@ import android.content.Context
 import android.text.format.DateUtils
 import android.text.format.Formatter
 import androidx.compose.ui.platform.ClipEntry
+import dev.kosslan.compass.ffi.Os
 
 fun Context.formatBytes(count: ULong): String = Formatter.formatShortFileSize(this, count.toLong())
+
+fun formatOs(os: Os): String = os.version?.let { "${os.name} ($it)" } ?: os.name
 
 fun handshakeAge(seconds: ULong): CharSequence =
     DateUtils.getRelativeTimeSpanString(

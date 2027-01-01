@@ -1,6 +1,6 @@
 use compass_proto::{
     ExitNodeStatus as CoreExitNode, LighthouseState as CoreLighthouseState,
-    LighthouseStatus as CoreLighthouse, NodeStatus as CoreNode, PathKind as CorePath,
+    LighthouseStatus as CoreLighthouse, NodeStatus as CoreNode, Os as CoreOs, PathKind as CorePath,
     PeerStatus as CorePeer, Phase as CorePhase, StatusReport as CoreReport,
 };
 
@@ -49,11 +49,17 @@ pub struct ExitNodeStatus {
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, uniffi::Record)]
+pub struct Os {
+    pub name: String,
+    pub version: Option<String>,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, uniffi::Record)]
 pub struct PeerStatus {
     pub hostname: String,
     pub fqdn: String,
     pub addresses: Vec<String>,
-    pub os: Option<String>,
+    pub os: Option<Os>,
     pub online: bool,
     pub exit_node: bool,
     pub path: PathKind,
@@ -130,13 +136,22 @@ impl From<CoreExitNode> for ExitNodeStatus {
     }
 }
 
+impl From<CoreOs> for Os {
+    fn from(os: CoreOs) -> Self {
+        Self {
+            name: os.name,
+            version: os.version,
+        }
+    }
+}
+
 impl From<CorePeer> for PeerStatus {
     fn from(peer: CorePeer) -> Self {
         Self {
             hostname: peer.hostname.to_string(),
             fqdn: peer.fqdn,
             addresses: strings(&peer.addresses),
-            os: peer.os.map(|os| os.to_string()),
+            os: peer.os.map(Into::into),
             online: peer.online,
             exit_node: peer.exit_node,
             path: match peer.path {
