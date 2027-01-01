@@ -1,6 +1,7 @@
 package dev.kosslan.compass.tunnel
 
 import android.content.Context
+import android.os.Build
 import androidx.core.content.ContextCompat
 import dev.kosslan.compass.R
 import dev.kosslan.compass.ffi.CompassClient
@@ -72,7 +73,13 @@ class TunnelController(
             }
 
             val underlying = network.underlying.first()
-            client = CompassClient.start(settings.clientSettings(started), underlying, tun)
+            client =
+                CompassClient.start(
+                    settings.clientSettings(started),
+                    underlying,
+                    tun,
+                    Build.VERSION.RELEASE,
+                )
             current.value = TunnelState.Running(status = null, lockdown = false)
             follow(client, started, underlying, lockdown)
         } catch (error: CompassException) {

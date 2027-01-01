@@ -2,6 +2,7 @@ use std::sync::{Arc, LazyLock};
 
 use compass_core::client::ReloadError;
 use compass_core::{Client, HostedPlatform};
+use compass_proto::Os;
 use tokio::runtime::Runtime;
 use tokio::sync::{RwLock, oneshot};
 
@@ -31,9 +32,13 @@ impl CompassClient {
         settings: ClientSettings,
         network: UnderlyingNetwork,
         tun_provider: Arc<dyn TunProvider>,
+        os_version: String,
     ) -> Result<Arc<Self>, CompassError> {
         let settings = settings.try_into()?;
-        let platform = HostedPlatform::new(Arc::new(ForeignTun(tun_provider)));
+        let platform = HostedPlatform::new(
+            Arc::new(ForeignTun(tun_provider)),
+            Os::new(std::env::consts::OS, Some(&os_version)),
+        );
         platform.set_underlying(network.into());
 
         let (started, client) = oneshot::channel();

@@ -67,6 +67,11 @@ fun PeerSheet(
             Section(R.string.peer_connection)
             Connection(peer)
 
+            peer.os?.let {
+                Section(R.string.peer_device)
+                Detail(R.string.peer_os, it)
+            }
+
             if (peer.exitNode) {
                 ExitNode(item, exitActive, onUseExit)
             }

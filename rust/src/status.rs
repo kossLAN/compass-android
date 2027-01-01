@@ -53,6 +53,7 @@ pub struct PeerStatus {
     pub hostname: String,
     pub fqdn: String,
     pub addresses: Vec<String>,
+    pub os: Option<String>,
     pub online: bool,
     pub exit_node: bool,
     pub path: PathKind,
@@ -135,6 +136,7 @@ impl From<CorePeer> for PeerStatus {
             hostname: peer.hostname.to_string(),
             fqdn: peer.fqdn,
             addresses: strings(&peer.addresses),
+            os: peer.os.map(|os| os.to_string()),
             online: peer.online,
             exit_node: peer.exit_node,
             path: match peer.path {
